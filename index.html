@@ -55,8 +55,8 @@ h1,h2,h3{font-family:'Geologica',system-ui,sans-serif;font-weight:700;line-heigh
 .hero h1{font-size:clamp(38px,7.4vw,74px);letter-spacing:-.02em;margin:0 0 16px}
 .hero h1 .b{color:var(--blue-soft)}
 .hero .sub{font-size:clamp(17px,2.4vw,21px);color:#d7d7de;max-width:42ch;margin:0 0 26px;line-height:1.5}
-.metastrip{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);background:rgba(10,10,12,.6);border-radius:999px;font-size:13px;font-weight:600;color:#e6e6ec}
+.metastrip{display:flex;flex-wrap:wrap;gap:9px 22px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;border-radius:0;font-size:13px;font-weight:600;color:var(--muted);cursor:default}
 .chip svg{width:15px;height:15px;color:var(--blue-soft)}
 .chip b{color:#fff;font-family:'Geologica',sans-serif}
 
@@ -74,7 +74,7 @@ h2.big{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.015em;margin:0 0 8px}
 .cam .name{font-family:'Geologica',sans-serif;font-weight:700;font-size:18px;color:#fff;margin:0 0 3px}
 .cam .tagline{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
 .cam p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
-.cam .qty{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--blue-soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.cam .qty{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--blue-soft)}
 
 .kit-list{display:flex;flex-direction:column;gap:2px;margin-top:26px}
 .kit-item{display:flex;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line-soft)}
@@ -106,7 +106,7 @@ h2.big{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.015em;margin:0 0 8px}
 .step-num{font-family:'Geologica',sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:.9;color:var(--blue);letter-spacing:-.02em}
 .step-titles{flex:1}
 .step h3{font-size:clamp(20px,3.2vw,26px);letter-spacing:-.01em;margin:0 0 6px}
-.tc{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.tc{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);padding:0}
 .tc svg{width:12px;height:12px;color:var(--gold)}
 .step ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
 .step ol li{position:relative;padding-left:34px;font-size:16px;color:#dcdce4;line-height:1.6}
@@ -593,8 +593,11 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;text-alig
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
 
-  // audio bites: reveal only if the files are actually served (hosted site), not the standalone file
-  fetch('audio/s1.mp3',{method:'HEAD'}).then(function(r){ if(r.ok && (r.headers.get('content-type')||'').indexOf('audio')>-1) document.body.classList.add('has-audio'); }).catch(function(){});
+  // audio bites: reveal only if the files actually load (hosted site), not the standalone file.
+  // Probe by loading the audio itself (robust on mobile) instead of a HEAD content-type check.
+  (function(){ var t=new Audio(), done=false; function ok(){ if(done) return; done=true; document.body.classList.add('has-audio'); }
+    t.addEventListener('loadedmetadata',ok); t.addEventListener('canplay',ok); t.addEventListener('canplaythrough',ok);
+    try{ t.preload='metadata'; t.src='audio/s1.mp3'; t.load(); }catch(e){} })();
   document.addEventListener('play',function(e){ document.querySelectorAll('audio').forEach(function(a){ if(a!==e.target) a.pause(); }); },true);
 
   // custom audio player with scrub + chapter markers (what's discussed)
