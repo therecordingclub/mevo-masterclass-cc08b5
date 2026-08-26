@@ -117,6 +117,8 @@ h2.big{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.015em;margin:0 0 8px}
 /* audio bite: custom player with scrub + chapter markers */
 .audio{display:none;flex-direction:column;gap:9px;margin-top:14px;background:linear-gradient(180deg,rgba(212,168,67,.07),rgba(212,168,67,.02));border:1px solid rgba(212,168,67,.28);border-radius:var(--r-sm);padding:12px 14px}
 body.has-audio .audio{display:flex}
+.audio-only{display:none}
+body.has-audio .audio-only{display:inline}
 .audio-label{display:inline-flex;align-items:center;gap:8px;font-family:'Geologica',sans-serif;font-weight:500;font-size:13.5px;color:var(--gold)}
 .audio-label svg{width:16px;height:16px}
 .ap{display:flex;align-items:center;gap:11px}
@@ -288,7 +290,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;text-alig
 <div class="wrap">
 
   <section id="start" style="padding-bottom:0">
-    <p class="lead-note">This guide distills the full camera masterclass into something you can open right before a shoot. Skim the <a href="#cheat">golden rules</a>, follow the <b>14 steps</b> in order, tick off the <a href="#checklist">shoot-day checklist</a>, and press <b>Hear the host</b> on any step to listen to that part of the class. Confused about anything? Tap <b>Need help?</b> in the corner to ask.</p>
+    <p class="lead-note">This guide distills the full camera masterclass into something you can open right before a shoot. Skim the <a href="#cheat">golden rules</a>, follow the <b>14 steps</b> in order, tick off the <a href="#checklist">shoot-day checklist</a><span class="audio-only">, and press <b>Hear the host</b> on any step to listen to that part of the class</span>. Confused about anything? Tap <b>Need help?</b> in the corner to ask.</p>
     <nav class="flow" aria-label="Jump to a step">
       <a href="#s1"><span class="n">01</span> Power on</a>
       <a href="#s2"><span class="n">02</span> The app</a>
