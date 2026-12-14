@@ -232,38 +232,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;text-alig
 .cbot-input button:hover{filter:brightness(1.1)}
 @media(max-width:520px){.cbot,.cbot-fab{right:12px;bottom:12px}}
 </style>
-<style id="mevo-gate-style">
-#mevoGate{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 100% at 50% 0%,#1a1a1f,#0c0c0e);display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-#mevoGate .lk{max-width:380px;width:100%;text-align:center;color:#e9e4d7;}
-#mevoGate .ico{font-size:30px;margin-bottom:10px;}
-#mevoGate .mk{text-transform:uppercase;letter-spacing:.28em;font-size:11px;font-weight:700;color:#b98f34;}
-#mevoGate h1{text-transform:uppercase;font-weight:800;font-size:27px;line-height:1.03;margin:12px 0 6px;letter-spacing:-.01em;color:#e9e4d7;}
-#mevoGate .sub{color:#9a9384;font-size:13.5px;margin:0 0 22px;}
-#mevoGate #mevoPw{width:100%;padding:13px 15px;border-radius:10px;border:1px solid #34343c;background:#161619;color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;text-align:center;letter-spacing:.15em;box-sizing:border-box;}
-#mevoGate #mevoPw:focus{outline:none;border-color:#b98f34;box-shadow:0 0 0 3px rgba(185,143,52,.2);}
-#mevoGate .show{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;color:#9a9384;font-size:13px;cursor:pointer;user-select:none;}
-#mevoGate .show input{width:16px;height:16px;accent-color:#b98f34;cursor:pointer;}
-#mevoGate .unlock{margin-top:14px;width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(180deg,#e7c877,#b98f34);color:#1a1207;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px;font-family:inherit;}
-#mevoGate .err{display:none;color:#e0857f;font-size:13px;margin-top:12px;}
-@keyframes mevoShake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
-#mevoGate.shake .lk{animation:mevoShake .45s;}
-</style>
+
 </head>
 <body>
-<div id="mevoGate">
-  <div class="lk">
-    <div class="ico">&#128274;</div>
-    <div class="mk">The Recording Club</div>
-    <h1>Camera Kit Masterclass</h1>
-    <div class="sub">Enter the password to open the masterclass.</div>
-    <input id="mevoPw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password">
-    <label class="show"><input type="checkbox" id="mevoShow"> Show password</label>
-    <button class="unlock" id="mevoBtn" type="button">Unlock</button>
-    <div class="err" id="mevoErr">Wrong password. Try again.</div>
-  </div>
-</div>
-
-
 <div class="topbar">
   <div class="row">
     <div class="brand"><span class="dot"></span>The Recording Club<small>&nbsp;/&nbsp;Field Guide</small></div>
@@ -775,19 +746,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;text-alig
 })();
 </script>
 
-<script>
-(function(){
-  var K="trc_mevo_unlocked", g=document.getElementById('mevoGate'), i=document.getElementById('mevoPw'),
-      e=document.getElementById('mevoErr'), s=document.getElementById('mevoShow'), d=document.documentElement;
-  function scroll(on){ try{ d.style.overflow=on?'hidden':''; }catch(x){} }
-  function unlock(){ g.style.display='none'; scroll(false); try{sessionStorage.setItem(K,'1');}catch(x){} }
-  function tryit(){ if(i.value.trim().toLowerCase()==='mevo1660'){ unlock(); } else { e.style.display='block'; g.classList.add('shake'); setTimeout(function(){g.classList.remove('shake');},450); i.select(); } }
-  s.addEventListener('change', function(){ i.type = s.checked ? 'text' : 'password'; i.focus(); });
-  document.getElementById('mevoBtn').addEventListener('click', tryit);
-  i.addEventListener('keydown', function(ev){ if(ev.key==='Enter') tryit(); });
-  try{ if(sessionStorage.getItem(K)==='1'){ unlock(); } else { scroll(true); } }catch(x){ scroll(true); }
-  i.focus();
-})();
-</script>
+
 </body>
 </html>
